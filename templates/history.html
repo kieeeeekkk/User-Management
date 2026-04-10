@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set active = 'history' %}
+
+{% block content %}
+<div class="container">
+  <h2>Delete History</h2>
+  <p class="sub">View and restore previously deleted users</p>
+  <div class="card">
+
+    {% if msg %}
+      <div class="alert alert-{{ kind }}">{{ msg }}</div>
+    {% endif %}
+
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% if users %}
+          {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="badge">{{ u.role }}</span></td>
+            <td>
+              <form method="POST" style="display:inline">
+                <input type="hidden" name="id" value="{{ u.id }}">
+                <button type="submit" class="btn-undo">Undo</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="5"><div class="empty">No deleted users</div></td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+  </div>
+</div>
+{% endblock %}

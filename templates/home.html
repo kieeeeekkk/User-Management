@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set active = 'home' %}
+
+{% block content %}
+<div class="container">
+  <h2>Dashboard</h2>
+  <p class="sub">Overview of your user management system</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">{{ total }}</div><div class="lbl">Total Users</div></div>
+    <div class="stat"><div class="num">{{ deleted }}</div><div class="lbl">Deleted</div></div>
+    <div class="stat"><div class="num">{{ roles }}</div><div class="lbl">Roles</div></div>
+  </div>
+
+  <div class="quick-grid">
+    <a href="/create"  class="quick-link"><div class="qt">+ Create User</div><div class="qs">Add a new user</div></a>
+    <a href="/users"   class="quick-link"><div class="qt">View All Users</div><div class="qs">Browse all records</div></a>
+    <a href="/update"  class="quick-link"><div class="qt">Update User</div><div class="qs">Edit user details</div></a>
+    <a href="/history" class="quick-link"><div class="qt">Delete History</div><div class="qs">Restore deleted users</div></a>
+  </div>
+</div>
+{% endblock %}

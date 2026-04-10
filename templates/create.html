@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set active = 'create' %}
+
+{% block content %}
+<div class="container">
+  <h2>Create User</h2>
+  <p class="sub">Add a new user to the database</p>
+  <div class="card">
+
+    {% if msg %}
+      <div class="alert alert-{{ kind }}">{{ msg }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="form-row">
+        <div>
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="e.g. John Doe">
+        </div>
+        <div>
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="e.g. john@example.com">
+        </div>
+      </div>
+      <label>Role</label>
+      <input type="text" name="role" placeholder="e.g. analyst" style="max-width:300px">
+      <br>
+      <button type="submit">Create User</button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

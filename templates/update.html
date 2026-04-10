@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set active = 'update' %}
+
+{% block content %}
+<div class="container">
+  <h2>Update User</h2>
+  <p class="sub">Edit an existing user's details</p>
+  <div class="card">
+
+    {% if msg %}
+      <div class="alert alert-{{ kind }}">{{ msg }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <label>User ID</label>
+      <input type="number" name="id" placeholder="Enter user ID" style="max-width:200px">
+      <div class="form-row">
+        <div>
+          <label>New Name</label>
+          <input type="text" name="name" placeholder="Updated name">
+        </div>
+        <div>
+          <label>New Email</label>
+          <input type="email" name="email" placeholder="Updated email">
+        </div>
+      </div>
+      <label>New Role</label>
+      <input type="text" name="role" placeholder="Updated role" style="max-width:300px">
+      <br>
+      <button type="submit">Update User</button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

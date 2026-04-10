@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set active = 'users' %}
+
+{% block content %}
+<div class="container">
+  <h2>All Users</h2>
+  <p class="sub">Live data from your MySQL database</p>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        {% if users %}
+          {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="badge">{{ u.role }}</span></td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="4"><div class="empty">No users found</div></td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

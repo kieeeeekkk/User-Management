@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User Management</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; }
+
+  .navbar {
+    background: #111;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .navbar .brand { color: #fff; font-size: 16px; font-weight: bold; }
+  .navbar a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 12px;
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+  .navbar a:hover { background: #222; color: #fff; }
+  .navbar a.active { background: #333; color: #fff; }
+
+  .container { max-width: 860px; margin: 30px auto; padding: 0 20px; }
+
+  h2 { font-size: 20px; color: #111; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: #777; margin-bottom: 20px; }
+
+  .card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+  .stat {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat .num { font-size: 28px; font-weight: bold; color: #111; }
+  .stat .lbl { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quick-link {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    text-decoration: none;
+    color: #111;
+    display: block;
+    transition: border-color 0.15s;
+  }
+  .quick-link:hover { border-color: #111; }
+  .quick-link .qt { font-weight: bold; font-size: 14px; }
+  .quick-link .qs { font-size: 12px; color: #888; margin-top: 3px; }
+
+  label { font-size: 13px; color: #444; font-weight: bold; display: block; margin-bottom: 5px; }
+  input[type=text], input[type=email], input[type=number] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 14px;
+    box-sizing: border-box;
+  }
+  input:focus { border-color: #111; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  button, .btn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover { background: #333; }
+
+  .btn-del {
+    background: #fff;
+    color: #c0392b;
+    border: 1px solid #e0b0b0;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-del:hover { background: #fdf0f0; }
+
+  .btn-undo {
+    background: #fff;
+    color: #27ae60;
+    border: 1px solid #a9d9b8;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-undo:hover { background: #f0fdf4; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    font-size: 12px;
+    color: #888;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    text-transform: uppercase;
+  }
+  td { padding: 12px 12px; border-bottom: 1px solid #f0f0f0; font-size: 14px; color: #222; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafafa; }
+
+  .badge {
+    background: #f0f0f0;
+    color: #333;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    border: 1px solid #ddd;
+  }
+
+  .alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    border: 1px solid;
+  }
+  .alert-success
+   { 
+    background: #f0fdf4; 
+    color: #1a7a40;
+     border-color: #a9d9b8;
+     }
+
+  .alert-error  
+   {
+     background: #fdf0f0; 
+     color: #c0392b; 
+     border-color: #e0b0b0;
+     }
+
+  .empty { text-align: center; padding: 30px; color: #aaa; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="brand">User Management</div>
+  <div>
+    <a href="/"        class="{% if active == 'home'    %}active{% endif %}">Home</a>
+    <a href="/create"  class="{% if active == 'create'  %}active{% endif %}">Create</a>
+    <a href="/users"   class="{% if active == 'users'   %}active{% endif %}">View Users</a>
+    <a href="/update"  class="{% if active == 'update'  %}active{% endif %}">Update</a>
+    <a href="/delete"  class="{% if active == 'delete'  %}active{% endif %}">Delete</a>
+    <a href="/history" class="{% if active == 'history' %}active{% endif %}">History</a>
+  </div>
+</div>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
